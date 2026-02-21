@@ -8,3 +8,6 @@ seaborn==0.12.2
 matplotlib==3.7.1
 Flask==2.2.3  # If you plan to deploy as an API
 gunicorn==21.2.0  # For deploying on cloud services
+openai
+reportlab
+python-dotenv

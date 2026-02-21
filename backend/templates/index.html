@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OpenAI Topic to PDF Generator</title>
+    <style>
+        :root {
+            color-scheme: light;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 40px auto;
+            padding: 28px;
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 1.7rem;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: 600;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 96px;
+            border: 1px solid #cfd8e3;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 1rem;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 16px;
+            border: 0;
+            border-radius: 8px;
+            background: #2563eb;
+            color: #ffffff;
+            padding: 11px 18px;
+            font-size: 0.98rem;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .flash {
+            margin: 14px 0;
+            padding: 11px;
+            border-radius: 8px;
+            background: #fef3c7;
+            border: 1px solid #facc15;
+            color: #7c2d12;
+        }
+
+        .meta {
+            margin-top: 18px;
+            font-size: 0.92rem;
+            color: #475569;
+            background: #eef2ff;
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        code {
+            background: #e5e7eb;
+            border-radius: 4px;
+            padding: 1px 5px;
+        }
+    </style>
+</head>
+<body>
+<main class="container">
+    <h1>Generate Academic Content and Download PDF</h1>
+    <p>
+        Enter a topic and this app will ask OpenAI to generate a detailed, structured academic document,
+        then automatically convert it into a downloadable PDF using ReportLab.
+    </p>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('generate_pdf') }}" method="post">
+        <label for="topic">Topic</label>
+        <textarea
+            id="topic"
+            name="topic"
+            placeholder="Example: Impact of Artificial Intelligence on Modern Education"
+            required
+        ></textarea>
+
+        <button type="submit">Generate PDF</button>
+    </form>
+
+    <div class="meta">
+        Configure your environment with <code>OPENAI_API_KEY</code> and optionally set
+        <code>OPENAI_MODEL</code> (current default: <strong>{{ selected_model }}</strong>).
+    </div>
+</main>
+</body>
+</html>
